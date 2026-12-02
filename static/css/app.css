@@ -1447,16 +1447,25 @@ html[data-theme="dark"] .glass::before { background: linear-gradient(180deg, rgb
    v9 — Fondos nuevos (ilustraciones vectoriales propias: ligeras y nítidas)
    ========================================================= */
 .wp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.t-macos, [data-wall="macos"] .wallpaper { background: #1a1270 url("../img/walls/macos.svg") center / cover no-repeat; }
+.t-macos { background: #1a1270 url("../img/walls/macos-thumb.webp") center / cover no-repeat; }
+[data-wall="macos"] .wallpaper { background: #1a1270 url("../img/walls/macos.webp") center / cover no-repeat; }
 [data-wall="macos"] .wallpaper .blob, [data-wall="macos"] .wallpaper .waves, [data-wall="macos"] .wallpaper .wall-light { display: none; }
-.t-bosque, [data-wall="bosque"] .wallpaper { background: #8fb8a8 url("../img/walls/bosque.svg") center / cover no-repeat; }
-.t-azul, [data-wall="azul"] .wallpaper { background: #1d4fe0 url("../img/walls/azul.svg") center / cover no-repeat; }
-.t-dunas, [data-wall="dunas"] .wallpaper { background: #13529e url("../img/walls/dunas.svg") center / cover no-repeat; }
-.t-cumbre, [data-wall="cumbre"] .wallpaper { background: #5a8bb5 url("../img/walls/cumbre.svg") center / cover no-repeat; }
-.t-costa, [data-wall="costa"] .wallpaper { background: #14c4cf url("../img/walls/costa.svg") center / cover no-repeat; }
-.t-aurora, [data-wall="aurora"] .wallpaper { background: #1b0d3d url("../img/walls/aurora.svg") center / cover no-repeat; }
-.t-lago, [data-wall="lago"] .wallpaper { background: #5b3a8e url("../img/walls/lago.svg") center / cover no-repeat; }
-.t-noche, [data-wall="noche"] .wallpaper { background: #0b2c52 url("../img/walls/noche.svg") center / cover no-repeat; }
+.t-bosque { background: #8fb8a8 url("../img/walls/bosque-thumb.webp") center / cover no-repeat; }
+[data-wall="bosque"] .wallpaper { background: #8fb8a8 url("../img/walls/bosque.webp") center / cover no-repeat; }
+.t-azul { background: #1d4fe0 url("../img/walls/azul-thumb.webp") center / cover no-repeat; }
+[data-wall="azul"] .wallpaper { background: #1d4fe0 url("../img/walls/azul.webp") center / cover no-repeat; }
+.t-dunas { background: #13529e url("../img/walls/dunas-thumb.webp") center / cover no-repeat; }
+[data-wall="dunas"] .wallpaper { background: #13529e url("../img/walls/dunas.webp") center / cover no-repeat; }
+.t-cumbre { background: #5a8bb5 url("../img/walls/cumbre-thumb.webp") center / cover no-repeat; }
+[data-wall="cumbre"] .wallpaper { background: #5a8bb5 url("../img/walls/cumbre.webp") center / cover no-repeat; }
+.t-costa { background: #14c4cf url("../img/walls/costa-thumb.webp") center / cover no-repeat; }
+[data-wall="costa"] .wallpaper { background: #14c4cf url("../img/walls/costa.webp") center / cover no-repeat; }
+.t-aurora { background: #1b0d3d url("../img/walls/aurora-thumb.webp") center / cover no-repeat; }
+[data-wall="aurora"] .wallpaper { background: #1b0d3d url("../img/walls/aurora.webp") center / cover no-repeat; }
+.t-lago { background: #5b3a8e url("../img/walls/lago-thumb.webp") center / cover no-repeat; }
+[data-wall="lago"] .wallpaper { background: #5b3a8e url("../img/walls/lago.webp") center / cover no-repeat; }
+.t-noche { background: #0b2c52 url("../img/walls/noche-thumb.webp") center / cover no-repeat; }
+[data-wall="noche"] .wallpaper { background: #0b2c52 url("../img/walls/noche.webp") center / cover no-repeat; }
 /* Sobre ilustraciones con detalle, el vidrio es un poco más denso para leer bien */
 [data-wall="bosque"] .window, [data-wall="azul"] .window, [data-wall="dunas"] .window,
 [data-wall="cumbre"] .window, [data-wall="costa"] .window,

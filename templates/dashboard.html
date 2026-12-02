@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{% static 'css/normalize.css' %}">
   <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <link rel="icon" type="image/png" href="{% static 'img/app/postiks.png' %}">
   <script>try { var t = JSON.parse(localStorage.getItem('pendientes.theme')); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}</script>
 </head>
 <body>
@@ -26,6 +27,14 @@
       <path d="M0 420 C 300 320, 640 500, 960 420 S 1380 320, 1520 380 L1520 560 C 1200 500, 820 600, 480 540 S 120 500, 0 550 Z" fill="url(#w2)"/>
       <path d="M0 660 C 340 580, 700 760, 1040 670 S 1400 600, 1520 640 L1520 830 C 1180 770, 760 880, 420 810 S 80 790, 0 830 Z" fill="url(#w3)"/>
       <path d="M0 900 C 360 830, 760 980, 1100 910 S 1420 860, 1520 880 L1520 1000 L0 1000 Z" fill="url(#w4)"/>
+      <g fill="none" stroke="#fff" stroke-linecap="round">
+        <path d="M0 420 C 300 320, 640 500, 960 420 S 1380 320, 1520 380" stroke-opacity=".55" stroke-width="2"/>
+        <path d="M0 436 C 300 336, 640 516, 960 436 S 1380 336, 1520 396" stroke-opacity=".18" stroke-width="1.2"/>
+        <path d="M0 660 C 340 580, 700 760, 1040 670 S 1400 600, 1520 640" stroke-opacity=".55" stroke-width="2"/>
+        <path d="M0 676 C 340 596, 700 776, 1040 686 S 1400 616, 1520 656" stroke-opacity=".18" stroke-width="1.2"/>
+        <path d="M0 900 C 360 830, 760 980, 1100 910 S 1420 860, 1520 880" stroke-opacity=".6" stroke-width="2"/>
+        <path d="M0 220 C 260 140, 520 300, 820 230 S 1300 140, 1520 220" stroke-opacity=".35" stroke-width="1.6"/>
+      </g>
     </svg>
     <span class="wall-light"></span>
     <img class="wall-media" id="wall-img" alt="" hidden>
@@ -220,11 +229,14 @@
     <div class="wp-head"><b>Fondo de pantalla</b><span>Se guarda en este navegador</span></div>
     <div class="wp-grid" id="wp-grid">
       <button type="button" class="wp-item" data-wall="macos"><span class="wp-thumb t-macos"></span><span class="wp-name">macOS</span></button>
-      <button type="button" class="wp-item" data-wall="ondas"><span class="wp-thumb t-ondas"></span><span class="wp-name">Ondas</span></button>
+      <button type="button" class="wp-item" data-wall="bosque"><span class="wp-thumb t-bosque"></span><span class="wp-name">Bosque</span></button>
       <button type="button" class="wp-item" data-wall="azul"><span class="wp-thumb t-azul"></span><span class="wp-name">Azul</span></button>
       <button type="button" class="wp-item" data-wall="dunas"><span class="wp-thumb t-dunas"></span><span class="wp-name">Dunas</span></button>
       <button type="button" class="wp-item" data-wall="cumbre"><span class="wp-thumb t-cumbre"></span><span class="wp-name">Cumbre</span></button>
       <button type="button" class="wp-item" data-wall="costa"><span class="wp-thumb t-costa"></span><span class="wp-name">Costa</span></button>
+      <button type="button" class="wp-item" data-wall="aurora"><span class="wp-thumb t-aurora"></span><span class="wp-name">Aurora</span></button>
+      <button type="button" class="wp-item" data-wall="lago"><span class="wp-thumb t-lago"></span><span class="wp-name">Lago</span></button>
+      <button type="button" class="wp-item" data-wall="noche"><span class="wp-thumb t-noche"></span><span class="wp-name">Noche</span></button>
       <button type="button" class="wp-item" data-wall="custom" id="wp-custom" hidden><span class="wp-thumb" id="wp-custom-thumb"></span><span class="wp-name">Tu fondo</span></button>
     </div>
     <div class="wp-actions">

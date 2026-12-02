@@ -725,11 +725,15 @@
     placeTip(e);
   }
   let tipSize = { width: 0, height: 0 };
+  // Los menús y la ventana se dibujan reducidos (CSS zoom): las coordenadas en px que les asignamos
+  // se multiplican por ese zoom, así que hay que dividirlas para que caigan donde apunta el mouse/botón.
+  const zoomOf = (el) => parseFloat(getComputedStyle(el).zoom) || 1;
   function placeTip(e) {
     let left = e.clientX + 14, top = e.clientY + 16;
     if (left + tipSize.width > window.innerWidth - 8) left = e.clientX - tipSize.width - 14;
     if (top + tipSize.height > window.innerHeight - 8) top = e.clientY - tipSize.height - 12;
-    tip.style.transform = `translate(${left}px, ${top}px)`;
+    const z = zoomOf(tip);
+    tip.style.transform = `translate(${left / z}px, ${top / z}px)`;
   }
   $('#gantt').addEventListener('mouseleave', () => { tip.hidden = true; tipKey = ''; });
 
@@ -756,8 +760,9 @@
     let top = r.bottom + 6;
     const up = top + m.height > window.innerHeight - 8;
     if (up) top = r.top - m.height - 6;
-    menu.style.top = `${top}px`;
-    menu.style.left = `${Math.max(8, Math.min(r.right - m.width, window.innerWidth - m.width - 8))}px`;
+    const z = zoomOf(menu);
+    menu.style.top = `${top / z}px`;
+    menu.style.left = `${Math.max(8, Math.min(r.right - m.width, window.innerWidth - m.width - 8)) / z}px`;
     menu.dataset.dir = up ? 'up' : 'down';
     void menu.offsetWidth; // reinicia la animación
     menu.classList.add('opening');
@@ -1013,8 +1018,10 @@
     $$('[data-check]', dd).forEach((it) => it.classList.toggle('checked', CHECKS[it.dataset.check]()));
     dd.hidden = false;
     const r = btn.getBoundingClientRect();
-    dd.style.left = `${Math.min(r.left, window.innerWidth - dd.offsetWidth - 8)}px`;
-    dd.style.top = `${r.bottom + 4}px`;
+    const z = zoomOf(dd);
+    const w = dd.getBoundingClientRect().width;
+    dd.style.left = `${Math.min(r.left, window.innerWidth - w - 8) / z}px`;
+    dd.style.top = `${(r.bottom + 4) / z}px`;
     btn.classList.add('open');
     btn.setAttribute('aria-expanded', 'true');
     openDD = { btn, dd };
@@ -1061,7 +1068,7 @@
   });
 
   /* ---------- Fondo de pantalla (predeterminados, imagen, GIF o video) ---------- */
-  const WALLS = ['macos', 'ondas', 'azul', 'dunas', 'cumbre', 'costa'];
+  const WALLS = ['macos', 'bosque', 'azul', 'dunas', 'cumbre', 'costa', 'aurora', 'lago', 'noche'];
   const wallPanel = $('#wall-panel');
   const wallImg = $('#wall-img');
   const wallVideo = $('#wall-video');
@@ -1134,8 +1141,10 @@
     const btn = $('#wall-btn');
     wallPanel.hidden = false;
     const r = btn.getBoundingClientRect();
-    wallPanel.style.top = `${r.bottom + 8}px`;
-    wallPanel.style.left = `${Math.max(8, Math.min(r.right - wallPanel.offsetWidth, window.innerWidth - wallPanel.offsetWidth - 8))}px`;
+    const z = zoomOf(wallPanel);
+    const w = wallPanel.getBoundingClientRect().width;
+    wallPanel.style.top = `${(r.bottom + 8) / z}px`;
+    wallPanel.style.left = `${Math.max(8, Math.min(r.right - w, window.innerWidth - w - 8)) / z}px`;
     wallPanel.classList.remove('opening');
     void wallPanel.offsetWidth;
     wallPanel.classList.add('opening');
@@ -1242,6 +1251,12 @@
     tickClock();
     if (iso(today()) !== lastDay) { lastDay = iso(today()); render(); }
   }, 15000);
+
+  // Semáforo gris cuando la ventana del navegador no está activa (como en macOS)
+  const syncWinFocus = () => document.documentElement.classList.toggle('win-inactive', !document.hasFocus());
+  window.addEventListener('focus', syncWinFocus);
+  window.addEventListener('blur', syncWinFocus);
+  syncWinFocus();
 
   tickClock();
   applySidebar();

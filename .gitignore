@@ -17,6 +17,7 @@ venv/
 .venv/
 env/
 ENV/
+.env
 
 # Django
 db.sqlite3
